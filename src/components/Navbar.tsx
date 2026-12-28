@@ -535,7 +535,7 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({
                         className="w-full text-start px-2.5 py-1.5 rounded-lg hover:bg-stone-100 text-stone-800 font-bold flex items-center gap-2 transition-colors cursor-pointer"
                       >
                         <Globe className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
-                        <span>نطاق souq-alanaqa.com</span>
+                        <span>نطاق souq-alanaqadz.com</span>
                       </button>
                       <button
                         type="button"

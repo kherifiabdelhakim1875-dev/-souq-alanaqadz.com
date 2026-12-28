@@ -829,7 +829,7 @@ export const AutoMerchantAcceptanceAndBuyerMagnetHub: React.FC<AutoMerchantAccep
     const liveUrl =
       typeof window !== 'undefined' && (window.location.protocol === 'http:' || window.location.protocol === 'https:')
         ? window.location.origin
-        : 'https://souq-alanaqa.com';
+        : 'https://souq-alanaqadz.com';
     return `📢 جديد وحصري من ورشة "${merchant.storeName}" (${merchant.wilaya}) 🇩🇿✨
 
 خاوتنا أصحاب محلات التجزئة والعائلات الكريمة في كل ربوع الجزائر 📦👗

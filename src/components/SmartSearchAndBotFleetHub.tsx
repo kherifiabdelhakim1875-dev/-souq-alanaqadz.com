@@ -54,7 +54,8 @@ import {
   SaleType,
   ProgressiveMarketPhase,
   MarketScanMetric,
-  GradualMarketDirective
+  GradualMarketDirective,
+  Order
 } from '../types';
 import { 
   INITIAL_PRODUCTS, 
@@ -69,11 +70,14 @@ import { AllowedCurrency, formatCurrencyPrice } from '../utils/currency';
 import { safeReadJsonBody } from '../utils/safeFetchJson';
 import { setStoredSeasonalMode } from '../utils/seasonalEngine';
 import { getPrivilegedAuthHeaders } from '../utils/ownerSecurity';
+import { maskAlgerianPhonePublic, sanitizeTelHref } from '../utils/algerianPrivacy';
+import { AiInternalMerchantBuyerSearch } from './AiInternalMerchantBuyerSearch';
 
-export type SmartBotsSubTab = 'smart-search' | 'live-buyers' | 'science-math-zone' | 'bot-fleet' | 'business-steering' | 'progressive-market';
+export type SmartBotsSubTab = 'ai-match-search' | 'smart-search' | 'live-buyers' | 'science-math-zone' | 'bot-fleet' | 'business-steering' | 'progressive-market';
 
 interface SmartSearchAndBotFleetHubProps {
   products?: Product[];
+  orders?: Order[];
   currency?: AllowedCurrency;
   initialSubTab?: SmartBotsSubTab;
   onSelectProduct?: (product: Product) => void;
@@ -83,8 +87,9 @@ interface SmartSearchAndBotFleetHubProps {
 
 export const SmartSearchAndBotFleetHub: React.FC<SmartSearchAndBotFleetHubProps> = ({
   products = INITIAL_PRODUCTS,
+  orders = [],
   currency = 'DZD',
-  initialSubTab = 'smart-search',
+  initialSubTab = 'ai-match-search',
   onSelectProduct,
   onAddToCart,
   onOpenStore,
@@ -726,6 +731,18 @@ export const SmartSearchAndBotFleetHub: React.FC<SmartSearchAndBotFleetHubProps>
       {/* Sub-Tabs Selector */}
       <div className="flex items-center gap-2 overflow-x-auto p-1.5 bg-stone-100 rounded-2xl border border-stone-200 scrollbar-none">
         <button
+          onClick={() => setActiveSubTab('ai-match-search')}
+          className={`flex-1 min-w-[185px] py-2.5 px-3 rounded-xl text-xs font-black transition-all flex items-center justify-center gap-2 cursor-pointer ${
+            activeSubTab === 'ai-match-search'
+              ? 'bg-emerald-800 text-white shadow-xs'
+              : 'text-emerald-950 bg-emerald-50 hover:bg-emerald-100'
+          }`}
+        >
+          <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
+          <span>بحث ذكي: تجار ومشترون</span>
+        </button>
+
+        <button
           onClick={() => setActiveSubTab('smart-search')}
           className={`flex-1 min-w-[150px] py-2.5 px-3 rounded-xl text-xs font-black transition-all flex items-center justify-center gap-2 ${
             activeSubTab === 'smart-search'
@@ -802,6 +819,14 @@ export const SmartSearchAndBotFleetHub: React.FC<SmartSearchAndBotFleetHubProps>
       {/* ========================================================================= */}
       {/* SUB-TAB 1: SMART SEMANTIC SEARCH ENGINE */}
       {/* ========================================================================= */}
+      {activeSubTab === 'ai-match-search' && (
+        <AiInternalMerchantBuyerSearch
+          products={products}
+          orders={orders}
+          onOpenStore={onOpenStore}
+        />
+      )}
+
       {activeSubTab === 'smart-search' && (
         <div className="space-y-6 animate-fade-in">
           
@@ -1255,11 +1280,11 @@ export const SmartSearchAndBotFleetHub: React.FC<SmartSearchAndBotFleetHubProps>
                           </a>
 
                           <a
-                            href={`tel:${rfq.buyerPhone}`}
+                            href={sanitizeTelHref(rfq.buyerPhone)}
                             className="px-3.5 py-2 bg-stone-200 hover:bg-stone-300 text-stone-800 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all"
                           >
                             <Phone className="w-3.5 h-3.5" />
-                            <span>اتصال هاتفي ({rfq.buyerPhone})</span>
+                            <span>اتصال هاتفي ({maskAlgerianPhonePublic(rfq.buyerPhone)})</span>
                           </a>
                         </div>
 
@@ -2509,7 +2534,7 @@ export const SmartSearchAndBotFleetHub: React.FC<SmartSearchAndBotFleetHubProps>
           <div className="bg-stone-900 text-stone-200 rounded-3xl p-6 sm:p-7 border border-stone-800 space-y-3 text-xs leading-relaxed">
             <div className="flex items-center gap-2 font-black text-sm text-white">
               <ShieldCheck className="w-4 h-4 text-emerald-400" />
-              <span>ميثاق الحصانة القضائية للمنصة وحماية إدارة المشروع (direction@souq-alanaqa.com)</span>
+              <span>ميثاق الحصانة القضائية للمنصة وحماية إدارة المشروع (direction@souq-alanaqadz.com)</span>
             </div>
             <p className="text-stone-300">
               تضمن المنصة أن كافة المعاملات التجارية (الجملة والتجزئة) تتم في إطار <strong>القانون الجزائري 18-05 المتعلق بالتجارة الإلكترونية</strong>، وتحديداً:

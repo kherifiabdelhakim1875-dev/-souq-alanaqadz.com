@@ -157,7 +157,7 @@ export const SovereignStatePartnershipModal: React.FC<SovereignStatePartnershipM
           subject: govSubject,
           message: govMessage,
           timestamp: new Date().toLocaleString('ar-DZ'),
-          targetOwnerEmail: 'direction@souq-alanaqa.com (محجوب 18-07)'
+          targetOwnerEmail: 'direction@souq-alanaqadz.com (محجوب 18-07)'
         });
         localStorage.setItem('dz_state_official_messages', JSON.stringify(list));
       } catch (err) {
@@ -176,7 +176,7 @@ export const SovereignStatePartnershipModal: React.FC<SovereignStatePartnershipM
 • المفوض بالمراسلة: ${govSenderName}
 • البريد المعتمد: ${govOfficialEmail || 'مراسلة داخلية للمنصة'}
 • الموضوع: ${govSubject}
-• موجهة إلى: إدارة منصة الأناقة (direction@souq-alanaqa.com)
+• موجهة إلى: إدارة منصة الأناقة (direction@souq-alanaqadz.com)
 • التوقيت: ${new Date().toLocaleString('ar-DZ')}
 • السند: القانون 18-05 المتعلق بالتجارة الإلكترونية والقانون 15-04 للتوقيع الإلكتروني
 =============================================================
@@ -610,7 +610,7 @@ export const SovereignStatePartnershipModal: React.FC<SovereignStatePartnershipM
                     </h4>
                   </div>
                   <span className="text-xs text-stone-500 font-mono">
-                    البريد المؤسساتي المحمي للمالك: <strong className="text-stone-900">direction@souq-alanaqa.com</strong>
+                    البريد المؤسساتي المحمي للمالك: <strong className="text-stone-900">direction@souq-alanaqadz.com</strong>
                   </span>
                 </div>
 
@@ -823,7 +823,7 @@ export const SovereignStatePartnershipModal: React.FC<SovereignStatePartnershipM
                       <div>4. <strong>حق الدولة الكامل:</strong> للدولة حق المراقبة، التوجيه، التفتيش، والتعديل في أي وقت عبر القناة المباشرة المفتوحة داخل المنصة.</div>
                     </div>
                     <div className="pt-2 text-left text-stone-500 text-[10px]">
-                      توقيع وموافقة المؤسس المشرف: direction@souq-alanaqa.com (محجوب 18-07) · الحالة: {isInstantApproved ? 'مصادق عليه فورياً ومؤمن برمجياً' : 'قيد انتظار المصادقة الرسمية'}
+                      توقيع وموافقة المؤسس المشرف: direction@souq-alanaqadz.com (محجوب 18-07) · الحالة: {isInstantApproved ? 'مصادق عليه فورياً ومؤمن برمجياً' : 'قيد انتظار المصادقة الرسمية'}
                     </div>
                   </div>
                 </div>
@@ -1316,7 +1316,7 @@ export const SovereignStatePartnershipModal: React.FC<SovereignStatePartnershipM
                 </div>
 
                 <div className="text-[11px] bg-white px-3 py-1.5 rounded-xl border border-emerald-300 text-stone-700 font-mono shrink-0">
-                  الإيميل المؤسساتي المعتمد: <strong className="text-emerald-900 font-bold">direction@souq-alanaqa.com</strong>
+                  الإيميل المؤسساتي المعتمد: <strong className="text-emerald-900 font-bold">direction@souq-alanaqadz.com</strong>
                 </div>
               </div>
 
@@ -1345,7 +1345,7 @@ export const SovereignStatePartnershipModal: React.FC<SovereignStatePartnershipM
                     <div>• الجهة المرسلة: <span className="text-white">{govMinistryOrEntity}</span> ({govSenderName})</div>
                     <div>• بريد المتابعة: <span className="text-emerald-400">{govOfficialEmail || 'قيد داخلي'}</span></div>
                     <div>• الموضوع: <span className="text-white">{govSubject}</span></div>
-                    <div>• التوجيه الآلي: تم إرسال نسخة مشفرة فورية إلى: <span className="text-amber-300 font-bold">direction@souq-alanaqa.com</span></div>
+                    <div>• التوجيه الآلي: تم إرسال نسخة مشفرة فورية إلى: <span className="text-amber-300 font-bold">direction@souq-alanaqadz.com</span></div>
                     <div>• الطابع الزمني: <span className="text-stone-400">{new Date().toLocaleString('ar-DZ')}</span></div>
                   </div>
 

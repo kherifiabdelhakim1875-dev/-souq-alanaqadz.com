@@ -592,7 +592,7 @@ export interface UserSubscriptionRecord {
   status: 'active' | 'grace_period' | 'renewed';
   totalDeductedDZD: number;
   lastDeductionReceiptNumber: string;
-  ownerBeneficiaryEmail: string; // direction@souq-alanaqa.com
+  ownerBeneficiaryEmail: string; // direction@souq-alanaqadz.com
 }
 
 export type SubscriptionGradualPhaseId =
@@ -623,7 +623,7 @@ export interface Autonomous247Stats {
   totalActiveMerchants247: number;
   totalActiveBuyers247: number;
   averageAiResponseTimeSeconds: number;
-  supervisedByEmail: string; // direction@souq-alanaqa.com
+  supervisedByEmail: string; // direction@souq-alanaqadz.com
 }
 
 export interface GooglePartnershipPillar {

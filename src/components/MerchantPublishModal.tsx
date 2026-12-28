@@ -634,7 +634,7 @@ export const MerchantPublishModal: React.FC<MerchantPublishModalProps> = ({
                           className="w-full p-2.5 rounded-xl font-bold text-stone-900 border border-stone-300 bg-white"
                         />
                         <div className="text-[10px] text-stone-500 font-mono truncate">
-                          رابط المتجر الرقمي: souq-alanaqa.com/?store={encodeURIComponent((storeName || 'store').trim().replace(/\s+/g, '-').slice(0, 32))}
+                          رابط المتجر الرقمي: souq-alanaqadz.com/?store={encodeURIComponent((storeName || 'store').trim().replace(/\s+/g, '-').slice(0, 32))}
                         </div>
                       </div>
                       <div className="space-y-1">

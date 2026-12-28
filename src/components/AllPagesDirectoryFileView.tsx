@@ -607,8 +607,8 @@ export const AllPagesDirectoryFileView: React.FC<AllPagesDirectoryFileViewProps>
         audience: 'admin',
         kind: 'page',
         kindLabel: KIND_LABELS.page,
-        title: 'إدارة النطاق (souq-alanaqa.com)',
-        description: 'تفاصيل ربط وتفعيل النطاق الرسمي souq-alanaqa.com وشهادات الأمان.',
+        title: 'إدارة النطاق (souq-alanaqadz.com)',
+        description: 'تفاصيل ربط وتفعيل النطاق الرسمي souq-alanaqadz.com وشهادات الأمان.',
         icon: <Globe className="w-4 h-4 text-emerald-700" />,
         action: () => onNavigateTab('hostarts-domain'),
         isGovernedTab: true,
@@ -930,18 +930,18 @@ export const AllPagesDirectoryFileView: React.FC<AllPagesDirectoryFileViewProps>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <title>الدليل العلمي الشامل — souq-alanaqa.com</title>
+  <title>الدليل العلمي الشامل — souq-alanaqadz.com</title>
 </head>
 <body style="font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;max-width:1040px;margin:24px auto;padding:0 16px;color:#1c1917;line-height:1.6;">
   <header style="border-bottom:3px solid #1c1917;padding-bottom:14px;margin-bottom:20px;">
     <h1 style="margin:0 0 6px;font-size:22px;">سوق الأناقة (Alanaqa) — الدليل العلمي الشامل</h1>
     <p style="margin:0;color:#57534e;font-size:12px;">
-      النطاق: souq-alanaqa.com · الصفحات المحكومة: ${integrity.totalPagesCount} · إجمالي العناصر المصدّرة: ${filteredEntries.length} · منتجات الملابس: ${products.length} · خفض زمن القرار (Hick): -${integrity.metrics.cognitiveLatencyReductionPct}% (${integrity.metrics.flatScanLatencyMs}ms → ${integrity.metrics.domainGroupedLatencyMs}ms) · التاريخ: ${escapeHtml(dateStr)}
+      النطاق: souq-alanaqadz.com · الصفحات المحكومة: ${integrity.totalPagesCount} · إجمالي العناصر المصدّرة: ${filteredEntries.length} · منتجات الملابس: ${products.length} · خفض زمن القرار (Hick): -${integrity.metrics.cognitiveLatencyReductionPct}% (${integrity.metrics.flatScanLatencyMs}ms → ${integrity.metrics.domainGroupedLatencyMs}ms) · التاريخ: ${escapeHtml(dateStr)}
     </p>
   </header>
   ${sectionsHtml}
   <footer style="margin-top:32px;padding-top:12px;border-top:1px solid #e7e5e4;font-size:11px;color:#78716c;">
-    جميع الحقوق محفوظة © 2026 الأناقة (Alanaqa) — souq-alanaqa.com · القانون 18-05 وحماية الخصوصية 18-07.
+    جميع الحقوق محفوظة © 2026 الأناقة (Alanaqa) — souq-alanaqadz.com · القانون 18-05 وحماية الخصوصية 18-07.
   </footer>
 </body>
 </html>`;
@@ -960,7 +960,7 @@ export const AllPagesDirectoryFileView: React.FC<AllPagesDirectoryFileViewProps>
 
   const handleDownloadJsonFile = () => {
     const payload = {
-      domain: 'souq-alanaqa.com',
+      domain: 'souq-alanaqadz.com',
       generatedAt: new Date().toISOString(),
       catalogProductsCount: products.length,
       integrity,
@@ -1002,7 +1002,7 @@ export const AllPagesDirectoryFileView: React.FC<AllPagesDirectoryFileViewProps>
           <div className="space-y-1.5 max-w-2xl">
             <div className="flex items-center gap-2 text-xs font-semibold text-stone-500">
               <FileText className="w-4 h-4 text-amber-700" />
-              <span>souq-alanaqa.com</span>
+              <span>souq-alanaqadz.com</span>
               <span aria-hidden="true">·</span>
               <span>مصدر موحّد وفق قانونَي هيك وميلر</span>
             </div>

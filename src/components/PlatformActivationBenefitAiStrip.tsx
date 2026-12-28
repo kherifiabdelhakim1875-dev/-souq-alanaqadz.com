@@ -260,7 +260,7 @@ export const PlatformActivationBenefitAiStrip: React.FC<PlatformActivationBenefi
                 className="px-4 py-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-950 border border-emerald-200 font-black text-xs rounded-xl transition-colors flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
               >
                 <Globe className="w-4 h-4 text-emerald-700" />
-                <span>تسهيل نطاق souq-alanaqa.com (Hostarts)</span>
+                <span>تسهيل نطاق souq-alanaqadz.com (Hostarts)</span>
               </button>
             )}
             {onOpenBotControl && (

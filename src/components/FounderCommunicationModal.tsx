@@ -81,7 +81,7 @@ const INITIAL_BROADCASTS: FounderBroadcast[] = [
     createdAt: 'منذ ساعتين',
     senderName: 'إدارة المنصة المعتمدة',
     senderRole: 'مكتب المؤسس والمهندس البرمجي',
-    senderEmail: 'direction@souq-alanaqa.com',
+    senderEmail: 'direction@souq-alanaqadz.com',
     readCount: 14820,
     tags: ['بريدي موب', 'قانون 18-05', 'سحب فوري']
   },
@@ -94,7 +94,7 @@ const INITIAL_BROADCASTS: FounderBroadcast[] = [
     createdAt: 'أمس الساعة 16:30',
     senderName: 'إدارة المنصة المعتمدة',
     senderRole: 'مكتب المؤسس والمهندس البرمجي',
-    senderEmail: 'direction@souq-alanaqa.com',
+    senderEmail: 'direction@souq-alanaqadz.com',
     readCount: 6240,
     tags: ['تجار الجملة', 'ورشات الخياطة', 'خوارزميات الربط']
   },
@@ -107,7 +107,7 @@ const INITIAL_BROADCASTS: FounderBroadcast[] = [
     createdAt: 'منذ يومين',
     senderName: 'إدارة المنصة المعتمدة',
     senderRole: 'مكتب المؤسس والمهندس البرمجي',
-    senderEmail: 'direction@souq-alanaqa.com',
+    senderEmail: 'direction@souq-alanaqadz.com',
     readCount: 18950,
     tags: ['الملكية الفكرية', 'الأمر 03-05', 'حماية الخصوصية']
   },
@@ -120,7 +120,7 @@ const INITIAL_BROADCASTS: FounderBroadcast[] = [
     createdAt: 'منذ 3 أيام',
     senderName: 'إدارة المنصة المعتمدة',
     senderRole: 'مكتب المؤسس والمهندس البرمجي',
-    senderEmail: 'direction@souq-alanaqa.com',
+    senderEmail: 'direction@souq-alanaqadz.com',
     readCount: 22100,
     tags: ['حماية المستهلك', 'ضمان المعاينة', 'توصيل 58 ولاية']
   }
@@ -267,7 +267,7 @@ export const FounderCommunicationModal: React.FC<FounderCommunicationModalProps>
 
   const handleCopyEmail = () => {
     if (navigator.clipboard) {
-      navigator.clipboard.writeText('direction@souq-alanaqa.com');
+      navigator.clipboard.writeText('direction@souq-alanaqadz.com');
       setCopiedEmail(true);
       setTimeout(() => setCopiedEmail(false), 2500);
     }
@@ -473,7 +473,7 @@ export const FounderCommunicationModal: React.FC<FounderCommunicationModalProps>
                 <div className="text-xs text-stone-300 mt-1 flex items-center gap-2 flex-wrap">
                   <span>الجهة المعتمدة: <strong className="text-amber-300">🔒 إدارة المنصة المعتمدة (الهوية محجوبة عن العموم بموجب القانون 18-07)</strong></span>
                   <span className="text-stone-500">|</span>
-                  <span className="font-mono text-emerald-300 text-[11px]">direction@souq-alanaqa.com</span>
+                  <span className="font-mono text-emerald-300 text-[11px]">direction@souq-alanaqadz.com</span>
                   <button
                     type="button"
                     onClick={() => setShowPartnerPinModal(!showPartnerPinModal)}
@@ -558,7 +558,7 @@ export const FounderCommunicationModal: React.FC<FounderCommunicationModalProps>
               </button>
 
               <a
-                href="mailto:direction@souq-alanaqa.com?subject=طلب%20تواصل%20مباشر%20مع%20صاحب%20المنصة%20الجزائرية"
+                href="mailto:direction@souq-alanaqadz.com?subject=طلب%20تواصل%20مباشر%20مع%20صاحب%20المنصة%20الجزائرية"
                 className="px-3 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-stone-950 text-[11px] font-black flex items-center gap-1 transition-all shadow-sm"
               >
                 <Mail className="w-3.5 h-3.5" />
@@ -820,7 +820,7 @@ export const FounderCommunicationModal: React.FC<FounderCommunicationModalProps>
 
                   <div className="flex items-center gap-2 w-full sm:w-auto">
                     <a
-                      href={`mailto:direction@souq-alanaqa.com?subject=${encodeURIComponent(subject || 'رسالة من مستخدم المنصة')}&body=${encodeURIComponent(messageText + '\n\nمن: ' + senderName + ' (' + senderContact + ')')}`}
+                      href={`mailto:direction@souq-alanaqadz.com?subject=${encodeURIComponent(subject || 'رسالة من مستخدم المنصة')}&body=${encodeURIComponent(messageText + '\n\nمن: ' + senderName + ' (' + senderContact + ')')}`}
                       className="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-stone-100 hover:bg-stone-200 text-stone-800 border border-stone-300 flex items-center justify-center gap-1.5 transition-all w-full sm:w-auto"
                     >
                       <Mail className="w-3.5 h-3.5 text-stone-600" />
@@ -910,7 +910,7 @@ export const FounderCommunicationModal: React.FC<FounderCommunicationModalProps>
                   <Mail className="w-4 h-4 text-emerald-600 shrink-0" />
                   <div className="truncate">
                     <span className="block text-[10px] text-stone-500 font-bold">البريد الإلكتروني المباشر</span>
-                    <strong className="text-emerald-700 font-mono text-[11px] truncate block">direction@souq-alanaqa.com</strong>
+                    <strong className="text-emerald-700 font-mono text-[11px] truncate block">direction@souq-alanaqadz.com</strong>
                   </div>
                 </div>
 

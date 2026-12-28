@@ -188,7 +188,7 @@ const APP_TAB_TITLES: Record<AppTabId, string> = {
   'ai-auditor': 'المدقق الذكي الدوري',
   'smart-bots': 'أسطول البوتات والبحث الذكي',
   'stream-coordination': 'تنسيق منصة Stream (القنوات الفورية وتدفق الأنشطة)',
-  'hostarts-domain': 'إدارة نطاق souq-alanaqa.com (Hostarts)',
+  'hostarts-domain': 'إدارة نطاق souq-alanaqadz.com (Hostarts)',
   dzbuild: 'تكامل DZBuild المرخص',
   barcode: 'توثيق الباركود الوطني 613',
   arbitration: 'التحكيم وفض النزاعات',
@@ -215,7 +215,7 @@ const PRIMARY_NAV_TABS = [
   { id: 'ai-auditor', label: 'تدقيق ومؤشرات الذكاء الاصطناعي', icon: '🤖', badge: 'معاينة البناء' },
   { id: 'smart-bots', label: 'أسطول البوتات والبحث', icon: '⚡', badge: '24/24' },
   { id: 'stream-coordination', label: 'تنسيق Stream', icon: '📡', badge: 'بث فوري' },
-  { id: 'hostarts-domain', label: 'نطاق souq-alanaqa.com', icon: '🌐', badge: 'Hostarts' },
+  { id: 'hostarts-domain', label: 'نطاق souq-alanaqadz.com', icon: '🌐', badge: 'Hostarts' },
   { id: 'dzbuild', label: 'تكامل DZBuild', icon: '🏢', badge: 'مرخص' },
   { id: 'barcode', label: 'توثيق الباركود الوطني 613', icon: '🏷️', badge: 'GS1 DZ' },
   { id: 'arbitration', label: 'التحكيم وفض النزاعات', icon: '⚖️', badge: 'ودّي' },
@@ -350,7 +350,7 @@ export default function App() {
     tab: 'ledger' | 'statutory_distribution' | 'profit_distribution' | 'cashflow_simulator' | 'cloud_domain_healer' | 'withdrawal_module';
     nonce: number;
   }>({ tab: 'statutory_distribution', nonce: 0 });
-  const [smartBotsInitialSubTab, setSmartBotsInitialSubTab] = useState<'smart-search' | 'bot-fleet'>('smart-search');
+  const [smartBotsInitialSubTab, setSmartBotsInitialSubTab] = useState<'ai-match-search' | 'smart-search' | 'bot-fleet'>('ai-match-search');
   const [selectedMerchantId, setSelectedMerchantId] = useState<string>(initialRoute.initialMerchantId);
   const [merchantBotOnline, setMerchantBotOnline] = useState<boolean>(true);
   const [merchantActiveBotsCount, setMerchantActiveBotsCount] = useState<number>(6);
@@ -1785,6 +1785,7 @@ export default function App() {
         {activeTab === 'smart-bots' && (
           <SmartSearchAndBotFleetHub
             products={effectiveProducts}
+            orders={effectiveOrders}
             currency={currentCurrency}
             initialSubTab={smartBotsInitialSubTab}
             onSelectProduct={(p) => setSelectedProduct(p)}

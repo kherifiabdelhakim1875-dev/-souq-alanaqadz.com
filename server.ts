@@ -4857,7 +4857,7 @@ function resolveSanitizedLiveOrigin(req: express.Request): string {
       // skip invalid URL
     }
   }
-  return 'https://souq-alanaqa.com';
+  return 'https://souq-alanaqadz.com';
 }
 
 // Endpoint: Viral Facebook Campaign & Lead Magnet Generator for Algerian Hubs
@@ -6180,6 +6180,280 @@ app.post('/api/smart-search', async (req, res) => {
   }
 });
 
+// Endpoint: AI-powered internal search for merchants and buyers INSIDE the platform
+// بحث داخلي بالذكاء الاصطناعي عن التجار والمشترين داخل المنصة فقط مع حجب الخصوصية وفق القانون 18-07
+app.post('/api/ai-internal-match-search', async (req, res) => {
+  try {
+    const rawBody = req.body && typeof req.body === 'object' ? req.body : {};
+    const query = typeof rawBody.query === 'string' ? rawBody.query.trim().slice(0, 240) : '';
+    const targetRole =
+      rawBody.targetRole === 'merchants' || rawBody.targetRole === 'buyers'
+        ? rawBody.targetRole
+        : 'both';
+    const wilaya = typeof rawBody.wilaya === 'string' ? rawBody.wilaya.trim().slice(0, 80) : 'all';
+    const category =
+      rawBody.category === 'men' || rawBody.category === 'women' || rawBody.category === 'kids'
+        ? rawBody.category
+        : 'all';
+    const saleType =
+      rawBody.saleType === 'retail' || rawBody.saleType === 'wholesale'
+        ? rawBody.saleType
+        : 'all';
+
+    if (query) {
+      const lawCheck = checkAlgerianLawCompliance(query);
+      if (!lawCheck.compliant) {
+        return res.status(403).json({
+          success: false,
+          error: `تم حظر البحث تلقائياً (${lawCheck.lawCode}): ${lawCheck.reason}`,
+        });
+      }
+    }
+
+    interface SafeMerchantInput {
+      vendorId: string;
+      storeName: string;
+      wilaya: string;
+      specialty: string;
+      categories: string[];
+      saleTypes: string[];
+      productsCount: number;
+      inStockCount: number;
+      sampleItems: string[];
+    }
+
+    interface SafeBuyerInput {
+      orderId: string;
+      buyerMasked: string;
+      wilaya: string;
+      category: string;
+      saleType: string;
+      productName: string;
+      amountDZD: number;
+      statusLabel: string;
+    }
+
+    const safeMerchants: SafeMerchantInput[] = (Array.isArray(rawBody.merchants) ? rawBody.merchants : [])
+      .slice(0, 40)
+      .map((m: any): SafeMerchantInput => ({
+        vendorId: String(m?.vendorId || '').slice(0, 60),
+        storeName: String(m?.storeName || '').slice(0, 120),
+        wilaya: String(m?.wilaya || '').slice(0, 80),
+        specialty: String(m?.specialty || '').slice(0, 160),
+        categories: Array.isArray(m?.categories)
+          ? m.categories.slice(0, 6).map((c: any) => String(c).slice(0, 24))
+          : [],
+        saleTypes: Array.isArray(m?.saleTypes)
+          ? m.saleTypes.slice(0, 4).map((s: any) => String(s).slice(0, 24))
+          : [],
+        productsCount: Math.max(0, Math.min(10000, Number(m?.productsCount) || 0)),
+        inStockCount: Math.max(0, Math.min(10000, Number(m?.inStockCount) || 0)),
+        sampleItems: Array.isArray(m?.sampleItems)
+          ? m.sampleItems.slice(0, 5).map((s: any) => String(s).slice(0, 80))
+          : [],
+      }))
+      .filter((m: SafeMerchantInput) => Boolean(m.vendorId && m.storeName));
+
+    const safeBuyers: SafeBuyerInput[] = (Array.isArray(rawBody.buyers) ? rawBody.buyers : [])
+      .slice(0, 40)
+      .map((b: any): SafeBuyerInput => ({
+        orderId: String(b?.orderId || '').slice(0, 60),
+        buyerMasked: maskHolderNameLaw1807(String(b?.buyerMasked || 'مشتري داخل المنصة')),
+        wilaya: String(b?.wilaya || '').slice(0, 80),
+        category: String(b?.category || 'all').slice(0, 24),
+        saleType: String(b?.saleType || 'retail').slice(0, 24),
+        productName: String(b?.productName || '').slice(0, 120),
+        amountDZD: Math.max(0, Math.min(100000000, Math.round(Number(b?.amountDZD) || 0))),
+        statusLabel: String(b?.statusLabel || '').slice(0, 60),
+      }))
+      .filter((b: SafeBuyerInput) => Boolean(b.orderId));
+
+    const tokens = query
+      .toLowerCase()
+      .split(/[\s,،.\-_/]+/)
+      .map((t: string) => t.trim())
+      .filter((t: string) => t.length >= 2);
+
+    const matchesCategory = (cats: string[] | string) => {
+      if (category === 'all') return true;
+      if (Array.isArray(cats)) return cats.includes(category);
+      return cats === category;
+    };
+
+    const matchesSaleType = (types: string[] | string) => {
+      if (saleType === 'all') return true;
+      if (Array.isArray(types)) return types.includes(saleType);
+      return types === saleType;
+    };
+
+    const matchesWilaya = (w: string) => {
+      if (!wilaya || wilaya === 'all') return true;
+      return w.toLowerCase().includes(wilaya.toLowerCase()) || wilaya.toLowerCase().includes(w.toLowerCase());
+    };
+
+    const scoreMerchantLocal = (m: SafeMerchantInput) => {
+      let score = 55;
+      const haystack = `${m.storeName} ${m.wilaya} ${m.specialty} ${m.sampleItems.join(' ')} ${m.categories.join(' ')} ${m.saleTypes.join(' ')}`.toLowerCase();
+      if (matchesWilaya(m.wilaya)) score += wilaya !== 'all' ? 18 : 5;
+      else score -= 18;
+      if (matchesCategory(m.categories)) score += category !== 'all' ? 12 : 3;
+      else score -= 15;
+      if (matchesSaleType(m.saleTypes)) score += saleType !== 'all' ? 10 : 2;
+      else score -= 12;
+      let tokenHits = 0;
+      for (const tok of tokens) {
+        if (haystack.includes(tok)) tokenHits += 1;
+      }
+      score += Math.min(20, tokenHits * 7);
+      if (m.inStockCount > 0) score += 5;
+      else score -= 10;
+      return Math.max(25, Math.min(99, Math.round(score)));
+    };
+
+    const scoreBuyerLocal = (b: SafeBuyerInput) => {
+      let score = 52;
+      const haystack = `${b.buyerMasked} ${b.wilaya} ${b.productName} ${b.category} ${b.saleType} ${b.statusLabel}`.toLowerCase();
+      if (matchesWilaya(b.wilaya)) score += wilaya !== 'all' ? 18 : 5;
+      else score -= 18;
+      if (matchesCategory(b.category)) score += category !== 'all' ? 12 : 3;
+      else score -= 15;
+      if (matchesSaleType(b.saleType)) score += saleType !== 'all' ? 10 : 2;
+      else score -= 12;
+      let tokenHits = 0;
+      for (const tok of tokens) {
+        if (haystack.includes(tok)) tokenHits += 1;
+      }
+      score += Math.min(20, tokenHits * 7);
+      return Math.max(25, Math.min(99, Math.round(score)));
+    };
+
+    const preRankedMerchants =
+      targetRole === 'buyers'
+        ? []
+        : safeMerchants
+            .map((m: SafeMerchantInput) => ({
+              vendorId: m.vendorId,
+              matchScore: scoreMerchantLocal(m),
+              reasonAr: `تطابق في ${m.wilaya || 'الجزائر'}${m.inStockCount > 0 ? ` · ${m.inStockCount} قطع متوفرة` : ' · نفذت الكمية حالياً'}.`,
+              _meta: m,
+            }))
+            .sort((a, b) => b.matchScore - a.matchScore)
+            .slice(0, 8);
+
+    const preRankedBuyers =
+      targetRole === 'merchants'
+        ? []
+        : safeBuyers
+            .map((b: SafeBuyerInput) => ({
+              orderId: b.orderId,
+              matchScore: scoreBuyerLocal(b),
+              reasonAr: `طلب ${b.saleType === 'wholesale' ? 'جملة' : 'تجزئة'} داخل المنصة (${b.wilaya || 'الجزائر'}).`,
+              _meta: b,
+            }))
+            .sort((a, b) => b.matchScore - a.matchScore)
+            .slice(0, 8);
+
+    let aiSummaryAr =
+      query
+        ? `تم تحليل بحثك «${query}» عبر سجلات التجار والمشترين داخل المنصة مع حجب البيانات الشخصية وفق القانون 18-07.`
+        : 'تم ترتيب التجار والمشترين المطابقين للفلاتر الحالية داخل المنصة (دينار جزائري فقط — DZD).';
+    let finalMerchantMatches = preRankedMerchants.map(({ _meta: _m, ...rest }) => rest);
+    let finalBuyerMatches = preRankedBuyers.map(({ _meta: _b, ...rest }) => rest);
+    let engine: 'gemini-4-hydrogen' | 'local-ranking-fallback' = 'local-ranking-fallback';
+
+    if (aiClient && (preRankedMerchants.length > 0 || preRankedBuyers.length > 0)) {
+      const compactMerchants = preRankedMerchants.map((x) => x._meta);
+      const compactBuyers = preRankedBuyers.map((x) => x._meta);
+      const prompt = `أنت محرك مطابقة ذكي داخل منصة ملابس جزائرية (الأناقة).
+مهمتك ترتيب واختيار أنسب التجار والمشترين الموجودين داخل البيانات المرفقة فقط (لا تخترع أي أسماء أو هواتف أو حسابات).
+استعلام المستخدم: "${query || 'مطابقة عامة'}"
+الدور المطلوب: ${targetRole}
+الولاية: ${wilaya}
+القسم: ${category}
+نوع البيع: ${saleType}
+
+التجار المتاحون (بدون بيانات خاصة):
+${JSON.stringify(compactMerchants)}
+
+الطلبات/المشترون المتاحون (مقنعون قانونياً 18-07):
+${JSON.stringify(compactBuyers)}
+
+أعد JSON فقط بالشكل التالي:
+{
+  "summaryAr": "ملخص عربي موجز ومهني لنتائج المطابقة داخل المنصة (جملة أو جملتان)",
+  "merchants": [{ "vendorId": "...", "matchScore": 0-99, "reasonAr": "سبب التطابق بالعربية بإيجاز" }],
+  "buyers": [{ "orderId": "...", "matchScore": 0-99, "reasonAr": "سبب التطابق بالعربية بإيجاز" }]
+}`;
+
+      const response = await callGeminiResilient({
+        endpoint: '/api/ai-internal-match-search',
+        contents: [{ role: 'user', parts: [{ text: prompt }] }],
+        responseMimeType: 'application/json',
+        timeoutMs: 14000,
+      });
+
+      if (response?.text) {
+        const parsed = safeParseGeminiJson<any>(response.text, null);
+        if (parsed && typeof parsed === 'object') {
+          const validVendorIds = new Set(safeMerchants.map((m: SafeMerchantInput) => m.vendorId));
+          const validOrderIds = new Set(safeBuyers.map((b: SafeBuyerInput) => b.orderId));
+
+          if (typeof parsed.summaryAr === 'string' && parsed.summaryAr.trim()) {
+            aiSummaryAr = enforceUnbreakableLawOnAiResult(parsed.summaryAr.trim(), aiSummaryAr);
+          }
+
+          if (targetRole !== 'buyers' && Array.isArray(parsed.merchants)) {
+            const cleaned = parsed.merchants
+              .filter((m: any) => m && validVendorIds.has(String(m.vendorId)))
+              .map((m: any) => ({
+                vendorId: String(m.vendorId),
+                matchScore: Math.max(10, Math.min(99, Math.round(Number(m.matchScore) || 75))),
+                reasonAr: enforceUnbreakableLawOnAiResult(
+                  String(m.reasonAr || ''),
+                  'متجر ملابس مطابق لمعايير البحث داخل المنصة.'
+                ).slice(0, 180),
+              }))
+              .slice(0, 8);
+            if (cleaned.length > 0) {
+              finalMerchantMatches = cleaned;
+            }
+          }
+
+          if (targetRole !== 'merchants' && Array.isArray(parsed.buyers)) {
+            const cleaned = parsed.buyers
+              .filter((b: any) => b && validOrderIds.has(String(b.orderId)))
+              .map((b: any) => ({
+                orderId: String(b.orderId),
+                matchScore: Math.max(10, Math.min(99, Math.round(Number(b.matchScore) || 72))),
+                reasonAr: enforceUnbreakableLawOnAiResult(
+                  String(b.reasonAr || ''),
+                  'طلب مطابق داخل المنصة (بيانات مقنّعة وفق القانون 18-07).'
+                ).slice(0, 180),
+              }))
+              .slice(0, 8);
+            if (cleaned.length > 0) {
+              finalBuyerMatches = cleaned;
+            }
+          }
+
+          engine = 'gemini-4-hydrogen';
+        }
+      }
+    }
+
+    res.json({
+      success: true,
+      engine,
+      summaryAr: aiSummaryAr,
+      merchants: finalMerchantMatches,
+      buyers: finalBuyerMatches,
+      privacyNoteAr: 'جميع بيانات المشترين والتجار الحساسة محجوبة وفق القانون الجزائري 18-07.',
+    });
+  } catch (err: any) {
+    res.status(500).json({ success: false, error: safeServerErrorMessage(err) });
+  }
+});
+
 type BotControlModeServer = 'autonomous_247' | 'turbo_benefit' | 'paused';
 type BotAudienceFocusServer = 'kids_and_adults' | 'kids' | 'adults' | 'all';
 type ServerSeasonId = 'winter' | 'spring' | 'summer' | 'autumn';
@@ -7307,7 +7581,7 @@ app.get('/api/finance/treasury-distribution-summary', async (_req, res) => {
         ownerBeneficiaryPublicLabel: '🔒 [هوية المالك مشفرة ومحجوبة عن العموم بموجب القانون 18-07]',
         statePartnershipType: 'شريك تنظيمي ومؤسساتي',
         stateFutureRevenues: 'حقوق الاشتراك للسجل التجاري والضرائب في المستقبل فقط عند بلوغ النصاب القانوني',
-        operatingExpensesDescription: 'اقتطاع آلي لمصاريف النطاق الرسمي souq-alanaqa.com وسيرفرات Google Cloud Run والذكاء الاصطناعي بنسبة 0.2% من صفقات الخزينة مع 0 د.ج سلفة من المالك',
+        operatingExpensesDescription: 'اقتطاع آلي لمصاريف النطاق الرسمي souq-alanaqadz.com وسيرفرات Google Cloud Run والذكاء الاصطناعي بنسبة 0.2% من صفقات الخزينة مع 0 د.ج سلفة من المالك',
         platformLiability: '0 DZD (مسؤولية صفرية - وسيط تكنولوجي خالص بموجب المادة 5 من القانون 18-05)'
       }
     });
@@ -7588,8 +7862,8 @@ const zeroBaseObligationsWallet = {
 };
 
 const autonomousInfraDomainState = {
-  primaryDomain: 'souq-alanaqa.com',
-  internationalDomain: 'souq-alanaqa.com (مجهز للربط عبر DNS)',
+  primaryDomain: 'souq-alanaqadz.com',
+  internationalDomain: 'souq-alanaqadz.com (مجهز للربط عبر DNS)',
   registrar: 'Google Cloud Run Managed Hosting (إلغاء شراء النطاق حتى التوسع التدريجي)',
   domainStatus: 'deferred_until_gradual_expansion' as
     | 'deferred_until_gradual_expansion'
@@ -10707,7 +10981,7 @@ app.post('/api/finance/off-platform-owner-ledger/record', async (req, res) => {
       if (!rawDomain || !/^[a-z0-9][a-z0-9-]{1,58}[a-z0-9]\.(dz|com|net|org|store|io|ai)$/.test(rawDomain)) {
         return res.status(400).json({
           success: false,
-          error: 'يرجى كتابة اسم نطاق حقيقي صحيح (مثال: algerie-elegance.dz أو souq-alanaqa.com).',
+          error: 'يرجى كتابة اسم نطاق حقيقي صحيح (مثال: algerie-elegance.dz أو souq-alanaqadz.com).',
         });
       }
       const lawCheck = checkAlgerianLawCompliance(rawDomain);
@@ -31628,11 +31902,11 @@ function computeUtilityPagesGovernance(): UtilityPageGovernanceEntry[] {
     },
     {
       tabId: 'hostarts-domain',
-      labelAr: 'نطاق souq-alanaqa.com (Hostarts)',
+      labelAr: 'نطاق souq-alanaqadz.com (Hostarts)',
       tier: 'auxiliary_consolidated',
       utilityScore: 81,
       keepInPrimaryBar: false,
-      utilityReasonAr: 'بوابة إعداد النطاق الرسمي souq-alanaqa.com وشهادات الأمان.',
+      utilityReasonAr: 'بوابة إعداد النطاق الرسمي souq-alanaqadz.com وشهادات الأمان.',
     },
     {
       tabId: 'dzbuild',

@@ -544,7 +544,7 @@ export const PartnersAndCodesHub: React.FC<PartnersAndCodesHubProps> = ({
               { id: 'privileges', label: 'امتيازات المنصة' },
               { id: 'baridimob', label: 'بريدي موب والبريد' },
               { id: 'stream-coordination', label: 'تنسيق Stream' },
-              { id: 'hostarts-domain', label: 'نطاق souq-alanaqa.com' },
+              { id: 'hostarts-domain', label: 'نطاق souq-alanaqadz.com' },
               { id: 'dzbuild', label: 'تكامل DZBuild' },
               { id: 'barcode', label: 'الباركود 613' },
             ].map((item) => (

@@ -56,7 +56,7 @@ export const SCIENTIFIC_PLATFORM_DOMAINS: ScientificDomainSpec[] = [
     id: 'infra_ai',
     labelAr: 'البنية التقنية والبث والذكاء الصناعي',
     shortLabelAr: 'الذكاء والبنية التقنية',
-    governingPrincipleAr: 'معاينة صور البناء حياً، الحذف الصفري للأخطاء ومراجعة السبب الجذري، وتزامن القنوات والنطاق souq-alanaqa.com',
+    governingPrincipleAr: 'معاينة صور البناء حياً، الحذف الصفري للأخطاء ومراجعة السبب الجذري، وتزامن القنوات والنطاق souq-alanaqadz.com',
     formulaLabel: 'R_build = (V_assets / Total_assets) · 100%',
     cohesionTargetPct: 97.6,
     tabIds: ['ai-auditor', 'smart-bots', 'stream-coordination', 'hostarts-domain', 'dzbuild', 'barcode'],
@@ -211,10 +211,10 @@ export const PLATFORM_PAGE_BLUEPRINTS: ScientificPageBlueprint[] = [
   },
   {
     tabId: 'hostarts-domain',
-    titleAr: 'إدارة نطاق souq-alanaqa.com (Hostarts)',
+    titleAr: 'إدارة نطاق souq-alanaqadz.com (Hostarts)',
     domainId: 'infra_ai',
     scientificFrameworkAr: 'معايرة نظام الأسماء DNS وسجلات الربط السحابي',
-    measurableMetricAr: 'جاهزية ربط نطاق souq-alanaqa.com بالمنصة وشهادات الأمان',
+    measurableMetricAr: 'جاهزية ربط نطاق souq-alanaqadz.com بالمنصة وشهادات الأمان',
     isolationBoundaryAr: 'بوابة تقنية معزولة لإدارة النطاق والشهادات',
   },
   {

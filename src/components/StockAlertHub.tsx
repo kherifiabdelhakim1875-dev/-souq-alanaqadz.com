@@ -143,7 +143,7 @@ export const StockAlertHub: React.FC<StockAlertHubProps> = ({
   };
 
   const handleShareAlert = (alert: StockAlertEvent) => {
-    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://souq-alanaqa.com';
+    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://souq-alanaqadz.com';
     const text = `تنبيه سلع وتخفيضات 🔔 من ${alert.vendorName}:\n"${alert.productName}" بسعر ${alert.newPriceDZD.toLocaleString()} دج.\n${origin}?vendor=${alert.vendorId}`;
     if (navigator.clipboard) {
       navigator.clipboard.writeText(text);

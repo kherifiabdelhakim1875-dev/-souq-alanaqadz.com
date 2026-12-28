@@ -259,7 +259,7 @@ export const PlatformFooter: React.FC<PlatformFooterProps> = React.memo(({
               فضاء رقمي للربط التقني بين بائعي الملابس والمشترين في الجزائر (تجزئة وجملة لـ رجالي، نسائي، أطفال) دون أي صفة ضمان تجاري.
             </p>
             <div className="text-[11px] text-amber-400 font-semibold">
-              souq-alanaqa.com · 58 ولاية
+              souq-alanaqadz.com · 58 ولاية
             </div>
           </div>
 

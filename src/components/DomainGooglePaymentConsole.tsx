@@ -380,7 +380,7 @@ export const DomainGooglePaymentConsole: React.FC<DomainGooglePaymentConsoleProp
             className="px-3 py-2.5 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-950 text-xs font-black flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
           >
             <Globe className="w-3.5 h-3.5 text-emerald-700" />
-            <span>تسهيل نطاق souq-alanaqa.com (Hostarts)</span>
+            <span>تسهيل نطاق souq-alanaqadz.com (Hostarts)</span>
           </button>
 
           <button

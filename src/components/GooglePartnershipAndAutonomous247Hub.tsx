@@ -40,13 +40,15 @@ import {
   Users,
   ShoppingBag,
   Boxes,
-  Bot
+  Bot,
+  Wallet
 } from 'lucide-react';
 import { PLATFORM_OWNER_SECURITY_PROFILE } from '../data/mockData';
 import { GooglePartnershipPillar, PeriodicUpgradeSuggestion } from '../types';
 import { SmartComputeNodeHub } from './SmartComputeNodeHub';
 import { AiGoogleSeparationGovernancePanel } from './AiGoogleSeparationGovernancePanel';
 import { GoogleMonitor247PrivacyPanel } from './GoogleMonitor247PrivacyPanel';
+import { DzdWalletGooglePartnersPanel } from './DzdWalletGooglePartnersPanel';
 import { safeReadJsonBody } from '../utils/safeFetchJson';
 import { sanitizeExternalHttpUrl } from '../utils/safeUrl';
 import {
@@ -248,7 +250,7 @@ const GOOGLE_PARTNERSHIP_PILLARS: GooglePartnershipPillar[] = [
     googleProduct: 'Google Workspace & Identity',
     status: 'active_ready',
     description: 'تمكين التجار والمشترين من الدخول الفوري بنقرة واحدة (Sign in with Google)، مع تشفير خصوصية بيانات المالك وحمايتها من أي اختراق أو تسريب وفق الأمرين 03-05 و 03-07.',
-    technicalSynergy: 'اعتماد بروتوكول OAuth2 Client-Side الآمن بدون أي وسائط معقدة، مع حماية أسرار الخزينة وربط الإشعارات السرية بـ direction@souq-alanaqa.com.',
+    technicalSynergy: 'اعتماد بروتوكول OAuth2 Client-Side الآمن بدون أي وسائط معقدة، مع حماية أسرار الخزينة وربط الإشعارات السرية بـ direction@souq-alanaqadz.com.',
     benefitForAlgeria: 'تجربة دخول انسيابية بدون الحاجة لحفظ كلمات سر، مع موثوقية عالية تمنع الحسابات الوهمية.',
     partnershipTrack: 'Google Identity Services & Workspace Ecosystem'
   }
@@ -298,7 +300,7 @@ const PERIODIC_UPGRADES: PeriodicUpgradeSuggestion[] = [
 ];
 
 export const GooglePartnershipAndAutonomous247Hub: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'external-bot-law' | 'partners-ecosystem' | 'autonomous-247' | 'smart-compute-node' | 'google-partnership' | 'periodic-upgrades'>('external-bot-law');
+  const [activeTab, setActiveTab] = useState<'dzd-wallet-google' | 'external-bot-law' | 'partners-ecosystem' | 'autonomous-247' | 'smart-compute-node' | 'google-partnership' | 'periodic-upgrades'>('dzd-wallet-google');
   const [partnerCategory, setPartnerCategory] = useState<'all' | 'logistics' | 'finance' | 'manufacturing_hub' | 'legal_ip'>('all');
   const [copiedCharter, setCopiedCharter] = useState(false);
   const [isRunningCycle, setIsRunningCycle] = useState(false);
@@ -597,6 +599,21 @@ export const GooglePartnershipAndAutonomous247Hub: React.FC = () => {
         {/* Navigation Sub-tabs */}
         <div className="flex items-center gap-2 mt-8 overflow-x-auto pb-2 scrollbar-none border-b border-stone-200 text-xs font-bold">
           <button
+            onClick={() => setActiveTab('dzd-wallet-google')}
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-t-xl transition-all whitespace-nowrap cursor-pointer ${
+              activeTab === 'dzd-wallet-google'
+                ? 'bg-emerald-800 text-white shadow-sm'
+                : 'text-emerald-900 bg-emerald-50 hover:bg-emerald-100'
+            }`}
+          >
+            <Wallet className="w-4 h-4 shrink-0" />
+            <span>محفظة الدينار الجزائري فقط (DZD) · شركاء ڨوڨل</span>
+            <span className="px-1.5 py-0.5 text-[10px] bg-amber-400 text-stone-950 rounded font-black">
+              جديد
+            </span>
+          </button>
+
+          <button
             onClick={() => setActiveTab('external-bot-law')}
             className={`flex items-center gap-2 px-4 py-2.5 rounded-t-xl transition-all whitespace-nowrap ${
               activeTab === 'external-bot-law'
@@ -786,6 +803,10 @@ export const GooglePartnershipAndAutonomous247Hub: React.FC = () => {
       <AiGoogleSeparationGovernancePanel />
 
       {/* SUB-TAB: EXTERNAL MARKET LEARNING BOT & GOOGLE ASSISTANCE + ALGERIAN LAW RED-LINE */}
+      {activeTab === 'dzd-wallet-google' && (
+        <DzdWalletGooglePartnersPanel />
+      )}
+
       {activeTab === 'external-bot-law' && (
         <div className="space-y-8 animate-fade-in">
           <div className="bg-gradient-to-br from-stone-950 via-stone-900 to-stone-950 text-white rounded-3xl p-6 sm:p-8 border border-stone-800 shadow-2xl space-y-6">
@@ -1864,7 +1885,7 @@ export const GooglePartnershipAndAutonomous247Hub: React.FC = () => {
                 <div className="grid grid-cols-2 gap-2 text-[11px] text-stone-600 font-mono">
                   <div>المنصة: <strong className="text-stone-900 font-sans">الأناقة</strong></div>
                   <div>الجهة المشغلة: <strong className="text-stone-900 font-sans">إدارة المنصة المعتمدة (الوسيط البرمجي 🇩🇿)</strong></div>
-                  <div>البريد المعتمد: <strong className="text-amber-800">direction@souq-alanaqa.com</strong></div>
+                  <div>البريد المعتمد: <strong className="text-amber-800">direction@souq-alanaqadz.com</strong></div>
                   <div>النطاق الجغرافي: <strong className="text-stone-900 font-sans">58 ولاية جزائرية كاملة</strong></div>
                 </div>
               </div>

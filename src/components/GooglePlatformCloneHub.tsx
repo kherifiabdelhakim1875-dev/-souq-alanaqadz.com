@@ -589,9 +589,9 @@ export const GooglePlatformCloneHub: React.FC<GooglePlatformCloneHubProps> = ({
                     </span>
                   </div>
                   <div className="bg-white p-2.5 rounded-xl border border-stone-200 text-xs font-mono text-stone-700 flex items-center justify-between overflow-x-auto">
-                    <span>https://souq-alanaqa.com/sitemap.xml</span>
+                    <span>https://souq-alanaqadz.com/sitemap.xml</span>
                     <button
-                      onClick={() => handleCopy('https://souq-alanaqa.com/sitemap.xml', 'sitemap_url')}
+                      onClick={() => handleCopy('https://souq-alanaqadz.com/sitemap.xml', 'sitemap_url')}
                       className="text-stone-500 hover:text-stone-900 px-2 py-1 rounded bg-stone-100"
                     >
                       {copiedText === 'sitemap_url' ? 'تم النسخ!' : 'نسخ'}
@@ -727,7 +727,7 @@ export const GooglePlatformCloneHub: React.FC<GooglePlatformCloneHubProps> = ({
                   </h4>
                   <p className="text-stone-600 text-xs">
                     جميع النسخ والبيانات المستنسخة في Google Cloud تظل مسجلة ومعنونة تحت المسمى المؤسساتي المعتمد:
-                    <strong className="text-stone-900 block mt-1">«🔒 إدارة المنصة المعتمدة (الوسيط البرمجي المرخص 🇩🇿) - direction@souq-alanaqa.com»</strong>
+                    <strong className="text-stone-900 block mt-1">«🔒 إدارة المنصة المعتمدة (الوسيط البرمجي المرخص 🇩🇿) - direction@souq-alanaqadz.com»</strong>
                     مع تشفير الاسم الشخصي والمعطيات البنكية للمالك تشفيراً غير قابل للاختراق.
                   </p>
                 </div>

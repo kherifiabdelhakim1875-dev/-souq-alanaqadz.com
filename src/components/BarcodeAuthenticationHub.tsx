@@ -163,7 +163,7 @@ export const BarcodeAuthenticationHub: React.FC<BarcodeAuthenticationHubProps> =
       priceDZD: 14500,
       saleType: 'retail',
       certifiedAt: '2026-11-04',
-      qrPayload: 'https://souq-alanaqa.com/verify?barcode=' + generateAlgerianEAN13('DZ-MIT-SUIT-01', '8410')
+      qrPayload: 'https://souq-alanaqadz.com/verify?barcode=' + generateAlgerianEAN13('DZ-MIT-SUIT-01', '8410')
     },
     {
       id: 'TAG-DZ-002',
@@ -179,7 +179,7 @@ export const BarcodeAuthenticationHub: React.FC<BarcodeAuthenticationHubProps> =
       priceDZD: 38000,
       saleType: 'retail',
       certifiedAt: '2026-11-03',
-      qrPayload: 'https://souq-alanaqa.com/verify?barcode=' + generateAlgerianEAN13('DZ-CASBAH-KAR-02', '1601')
+      qrPayload: 'https://souq-alanaqadz.com/verify?barcode=' + generateAlgerianEAN13('DZ-CASBAH-KAR-02', '1601')
     },
     {
       id: 'TAG-DZ-003',
@@ -195,7 +195,7 @@ export const BarcodeAuthenticationHub: React.FC<BarcodeAuthenticationHubProps> =
       priceDZD: 23400,
       saleType: 'wholesale',
       certifiedAt: '2026-11-02',
-      qrPayload: 'https://souq-alanaqa.com/verify?barcode=' + generateAlgerianEAN13('DZ-HIDHAB-SHIRT-12', '1920')
+      qrPayload: 'https://souq-alanaqadz.com/verify?barcode=' + generateAlgerianEAN13('DZ-HIDHAB-SHIRT-12', '1920')
     }
   ]);
 
@@ -219,7 +219,7 @@ export const BarcodeAuthenticationHub: React.FC<BarcodeAuthenticationHubProps> =
       priceDZD: tagPriceDZD,
       saleType: tagSaleType,
       certifiedAt: new Date().toLocaleDateString('ar-DZ'),
-      qrPayload: `https://souq-alanaqa.com/verify?barcode=${newBarcode}`
+      qrPayload: `https://souq-alanaqadz.com/verify?barcode=${newBarcode}`
     };
 
     setCertifiedTags(prev => [newTag, ...prev]);

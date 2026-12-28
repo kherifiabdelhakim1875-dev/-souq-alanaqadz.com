@@ -2421,12 +2421,12 @@ export const PLATFORM_OWNER_SECURITY_PROFILE = {
   // Encrypted & Protected Identity for Public Visitors (Law 18-07 on Personal Data Protection)
   isNameEncryptedForPublic: true,
   maskedOwnerName: '🔒 إدارة المنصة المعتمدة (الوسيط البرمجي المرخص 🇩🇿)',
-  maskedEmail: 'direction@souq-alanaqa.com',
+  maskedEmail: 'direction@souq-alanaqadz.com',
   decryptedOwnerName: '🔒 إدارة المنصة المعتمدة (الوسيط البرمجي المرخص 🇩🇿 - هوية محجوبة قانوناً 18-07)',
   decryptedOwnerNameFr: 'Direction Plateforme Alanaqa (Intermédiaire Logiciel Agréé)',
   birthDate: 'محجوب قانوناً',
   birthDateFormatted: 'محجوب بموجب القانون 18-07 لحماية المعطيات ذات الطابع الشخصي',
-  decryptedOwnerEmail: 'direction@souq-alanaqa.com',
+  decryptedOwnerEmail: 'direction@souq-alanaqadz.com',
   partnerDecryptionPIN: '••••••••••', // محجوب ومبرمج للتحقق الكتابي فقط دون إظهاره في المنصة
 
   // Strict Financial Distribution Ratios under Algerian Law
@@ -2443,12 +2443,12 @@ export const PLATFORM_OWNER_SECURITY_PROFILE = {
   serverProvider: 'Google Cloud Platform (Run / Serverless Node)',
   aiComputeProvider: 'Google Gemini 4 Hydrogen',
 
-  ownerEmail: 'direction@souq-alanaqa.com',
+  ownerEmail: 'direction@souq-alanaqadz.com',
   ownerName: '🔒 إدارة المنصة المعتمدة (الوسيط البرمجي المرخص 🇩🇿)',
   isEmailVerified: true,
   lastSecuritySync: '2026-11-02 10:00:00',
   twoFactorStatus: 'active',
-  primarySecurityChannel: 'direction@souq-alanaqa.com',
+  primarySecurityChannel: 'direction@souq-alanaqadz.com',
   emergencyLockStatus: 'unlocked_secure',
   approvedPayoutRip: '00799999••••••••3763',
   securityFingerprint: 'DZ-SEC-AUTH-INSTITUTIONAL-ENCRYPTED',
@@ -2514,7 +2514,7 @@ export const INITIAL_SECURITY_INCIDENTS: import('../types').SecurityIncidentLog[
     eventType: 'تنبيه أمان سحب الخزينة',
     sourceIdentifier: 'بوابة سحب المالك',
     threatLevel: 'منخفض',
-    actionTaken: 'تم التحقق بنجاح عبر الإيميل المعتمد direction@souq-alanaqa.com',
+    actionTaken: 'تم التحقق بنجاح عبر الإيميل المعتمد direction@souq-alanaqadz.com',
     details: 'طلب سحب 5,000 د.ج تم تأكيده برمز التحقق الثنائي المرسل لإيميل إدارة المنصة المعتمدة.',
     wilayaOrOrigin: 'الجزائر العاصمة (IP معتمد)'
   },

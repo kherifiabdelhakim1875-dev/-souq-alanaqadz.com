@@ -66,7 +66,7 @@ export const RealWorldBaridiMobAutoEntrepreneurSuite: React.FC<RealWorldBaridiMo
   const ownerRip = '007 99999 001****937 **';
   const ownerCcp = '001****937';
   const ownerKey = '**';
-  const ownerEmail = 'direction@souq-alanaqa.com';
+  const ownerEmail = 'direction@souq-alanaqadz.com';
   const ownerName = 'إدارة المنصة الموثقة (المالك والشركاء)';
 
   // BaridiMob Live Balance State
